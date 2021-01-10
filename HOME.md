@@ -1,1 +1,1 @@
-Welcome to the SlideDotNet wiki!
+Welcome to the ShapeCrawler wiki!
