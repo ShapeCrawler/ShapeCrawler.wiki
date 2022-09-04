@@ -2,6 +2,8 @@
 
 ## Text
 
+### General
+
 ```c#
 // open presentation and get first slide
 using var pres = SCPresentation.Open("helloWorld.pptx", isEditable: true);
@@ -31,18 +33,37 @@ var fontColor = paragraphPortion.Font.ColorFormat.Color;
 pres.Save();
 ```
 
+### Alignment and Hyperlink
+
+```c#
+using var pres = SCPresentation.Open(@"text.pptx", true);
+var autoShape = pres.Slides[0].Shapes.GetByName<IAutoShape>("TextBox 1");
+var paragraph = autoShape.TextBox.Paragraphs[0];
+
+// get alignment
+var alignment = paragraph.Alignment;
+
+// update alignment
+paragraph.Alignment = TextAlignment.Center;
+
+// add/update Hyperlink
+paragraph.Portions[0].Hyperlink = "https://github.com/ShapeCrawler/ShapeCrawler";
+```
+
 ## Picture
 
 ```c#
-using var pres = SCPresentation.Open("helloWorld.pptx", isEditable: true);
+using var pres = SCPresentation.Open("picture.pptx", isEditable: true);
 
 // get picture shape
-var picture = pres.Slides[0].Shapes.OfType<IPicture>().First();
+var picture = pres.Slides[0].Shapes.GetByName<IPicture>("Picture 1");
 
 // change image
 picture.Image.SetImage("new-image.png");
 
-// save changes
+// get MIME type of image, eg. "image/png"
+var mimeType = picture.Image.MIME;
+
 pres.Save();
 ```
 
@@ -102,6 +123,8 @@ pres.Save();
 
 ## Chart
 
+### Chart Properties
+
 ```c#
 using var pres = SCPresentation.Open("helloWorld.pptx", isEditable: true);
 var slide = pres.Slides.First();
@@ -124,7 +147,19 @@ if (chart.Type == ChartType.BarChart)
 chart.Categories[0].Name = "Price";
 ```
 
+### Update Series value
+
+```c#
+using var pres = SCPresentation.Open("test.pptx", true);
+var chart = pres.Slides[0].Shapes.GetByName<IChart>("Chart 1");
+var point = chart.SeriesCollection[0].Points[0];
+point.Value = 10;
+```
+
 ## Slide collection
+
+### General
+
 ```c#
 // remove first slide
 using var pres = SCPresentation.Open("test.pptx", true);
@@ -144,17 +179,38 @@ dest.Slides.Add(copyingSlide);
 pres.Save();
 ```
 
+### Copy slide
+
+```c#
+using var source = SCPresentation.Open("source.pptx", false);
+using var target = SCPresentation.Open("target.pptx", true);
+
+var copyingSlide = source.Slides[0];
+target.Slides.Add(copyingSlide);
+```
+
 ## Audio
 
 ```c#
 // add audio shape
-using var pres = SCPresentation.Open("helloWorld.pptx", isEditable: true);                
+using var pres = SCPresentation.Open("audio.pptx", true);
 var shapes = pres.Slides[0].Shapes;
 using var audioStream = File.OpenRead("audio.mp3");
 var addedAudio = shapes.AddNewAudio(xPixel: 300, yPixels: 100, audioStream);
-
 pres.Save();
-pres.Close();  
+
+// get byte content
+var audioBytes = addedAudio.BinaryData;
+```
+
+## Slide
+
+```c#
+using var pres = SCPresentation.Open("slide.pptx", true);
+var slide = pres.Slides[0];
+
+// get bytes of background
+var bytes = slide.Background.GetBytes();
 ```
 
 ## Slide Master
