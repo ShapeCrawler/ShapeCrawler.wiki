@@ -1,5 +1,3 @@
-# Examples
-
 ## Text
 
 ### General
