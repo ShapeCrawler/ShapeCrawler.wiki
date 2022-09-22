@@ -48,6 +48,21 @@ paragraph.Alignment = TextAlignment.Center;
 paragraph.Portions[0].Hyperlink = "https://github.com/ShapeCrawler/ShapeCrawler";
 ```
 
+### Add/Update Paragraph Bullet
+
+```c#
+using var pres = SCPresentation.Open("text.pptx");
+var textBox = pres.Slides[0].Shapes.GetByName<IAutoShape>("TextBox 1");
+var bullet = textBox.TextFrame!.Paragraphs[0].Bullet;
+
+bullet.Type = SCBulletType.Character;
+bullet.Character = "*";
+bullet.Size = 100;
+bullet.FontName = "Arial";
+
+pres.Save();
+```
+
 ## Picture
 
 ```c#
