@@ -11,14 +11,14 @@ var slide = pres.Slides.First();
 var autoShape = (IAutoShape)slide.Shapes.First(sp => sp is IAutoShape);
 
 // update text of shape
-autoShape.TextBox.Text = "A new shape text";
+autoShape.TextFrame.Text = "A new shape text";
 
 // change text for a certain paragraph
-var paragraph = autoShape.TextBox.Paragraphs[1];
+var paragraph = autoShape.TextFrame.Paragraphs[1];
 paragraph.Text = "A new text for second paragraph";
 
 // get font name and size
-var paragraphPortion = autoShape.TextBox.Paragraphs.First().Portions.First();
+var paragraphPortion = autoShape.TextFrame.Paragraphs.First().Portions.First();
 Console.WriteLine($"Font name: {paragraphPortion.Font.Name}");
 Console.WriteLine($"Font size: {paragraphPortion.Font.Size}");
 
@@ -26,7 +26,7 @@ Console.WriteLine($"Font size: {paragraphPortion.Font.Size}");
 paragraphPortion.Font.IsBold = true;
 
 // get font ARGB color
-var fontColor = paragraphPortion.Font.ColorFormat.Color;
+var fontColor = paragraphPortion.Font.ColorFormat.ColorHex;
 
 pres.Save();
 ```
@@ -36,7 +36,7 @@ pres.Save();
 ```c#
 using var pres = SCPresentation.Open(@"text.pptx");
 var autoShape = pres.Slides[0].Shapes.GetByName<IAutoShape>("TextBox 1");
-var paragraph = autoShape.TextBox.Paragraphs[0];
+var paragraph = autoShape.TextFrame.Paragraphs[0];
 
 // get alignment
 var alignment = paragraph.Alignment;
