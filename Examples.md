@@ -119,6 +119,18 @@ table.MergeCells(table[0,0], table[0, 1]);
 pres.Save();
 ```
 
+### Remove Row by Index
+
+```c#
+using var pres = SCPresentation.Open("table.pptx");
+var slide = pres.Slides[0];
+var table = slide.Shapes.GetByName<ITable>("Table 1");
+
+table.Rows.RemoveAt(0);
+
+pres.Save();
+```
+
 ## Chart
 
 ### Chart Properties
