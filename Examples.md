@@ -42,7 +42,7 @@ var paragraph = autoShape.TextFrame.Paragraphs[0];
 var alignment = paragraph.Alignment;
 
 // update alignment
-paragraph.Alignment = TextAlignment.Center;
+paragraph.Alignment = SCTextAlignment.Center;
 
 // add/update Hyperlink
 paragraph.Portions[0].Hyperlink = "https://github.com/ShapeCrawler/ShapeCrawler";
@@ -163,7 +163,7 @@ if (chart.HasTitle)
     Console.WriteLine(chart.Title);
 }
 
-if (chart.Type == ChartType.BarChart)
+if (chart.Type == SCChartType.BarChart)
 {
     Console.WriteLine("Chart type is BarChart");
 }
@@ -235,7 +235,7 @@ using var pres = SCPresentation.Open("slide.pptx");
 var slide = pres.Slides[0];
 
 // get bytes of background
-var bytes = slide.Background.GetBytes();
+var bytes = slide.Background.BinaryData;
 ```
 
 ## Slide Master
