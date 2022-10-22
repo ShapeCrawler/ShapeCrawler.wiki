@@ -62,6 +62,21 @@ bullet.FontName = "Arial";
 
 pres.Save();
 ```
+### Replace text
+
+Replace all text on the first slide:
+
+```c#
+using var pres = SCPresentation.Open("some.pptx");
+var textFrames = pres.Slides[0].GetAllTextFrames();
+
+foreach (var textFrame in textFrames)
+{
+    textFrame.Text = "some text";
+}
+
+pres.Save();
+```
 
 ## Picture
 
