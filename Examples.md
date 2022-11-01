@@ -187,6 +187,19 @@ if (chart.Type == SCChartType.BarChart)
 chart.Categories[0].Name = "Price";
 ```
 
+## Color
+
+### Set Shape Fill
+
+```C#
+using var pres = SCPresentation.Open("some.pptx");
+var shape = pres.Slides[0].Shapes.GetByName<IAutoShape>("AutoShape 1");
+var shapeFill = shape.Fill;
+var greenHex = "00FF00";
+
+shapeFill.SetHexSolidColor(greenHex);
+```
+
 ### Update Series value
 
 ```c#
