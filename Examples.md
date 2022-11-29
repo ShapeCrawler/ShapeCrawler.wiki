@@ -50,6 +50,8 @@ var shape = pres.Slides[0].Shapes.GetByName<IAutoShape>("AutoShape 1");
 var textFrame = shape.TextFrame!;
 
 textFrame.AutofitType = SCAutofitType.Resize;
+
+pres.Save();
 ```
 
 ### Alignment and Hyperlink
