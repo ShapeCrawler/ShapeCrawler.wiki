@@ -31,7 +31,7 @@ var fontColor = paragraphPortion.Font.ColorFormat.ColorHex;
 pres.Save();
 ```
 
-### Get Text Margins
+### Text Margins
 
 ```c#
 using var pres = SCPresentation.Open("some.pptx");
@@ -40,6 +40,16 @@ var textFrame = shape.TextFrame!;
 
 var leftMargin = textFrame.LeftMargin;
 var topMargin = textFrame.TopMargin;
+```
+
+### Autofit
+
+```c#
+using var pres = SCPresentation.Open("some.pptx");
+var shape = pres.Slides[0].Shapes.GetByName<IAutoShape>("AutoShape 1");
+var textFrame = shape.TextFrame!;
+
+textFrame.AutofitType = SCAutofitType.Resize;
 ```
 
 ### Alignment and Hyperlink
