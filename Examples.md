@@ -229,7 +229,7 @@ var shape = pres.Slides[0].Shapes.GetByName<IAutoShape>("AutoShape 1");
 var shapeFill = shape.Fill;
 var greenHex = "00FF00";
 
-shapeFill.SetHexSolidColor(greenHex);
+shapeFill.SetColor(greenHex);
 ```
 
 ## Slide collection
