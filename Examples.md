@@ -1,7 +1,5 @@
 ## Text
 
-### General
-
 ```c#
 // open presentation and get first slide
 using var pres = SCPresentation.Open("helloWorld.pptx");
@@ -234,8 +232,6 @@ shapeFill.SetColor(greenHex);
 
 ## Slide collection
 
-### General
-
 ```c#
 // remove first slide
 using var pres = SCPresentation.Open("test.pptx");
@@ -303,4 +299,18 @@ var slideMaster = pres.SlideMasters[0];
 
 // get number of shapes on the Slide Master
 var masterShapesCount = slideMaster.Shapes.Count;
+```
+
+### Update theme
+
+```c#
+using var pres = SCPresentation.Open("some.pptx");
+var theme = pres.SlideMasters[0].Theme;
+
+// set green color for Accent 1        
+theme.ColorScheme.Accent1 = "00FF00";
+
+theme.FontScheme.Body = "Calibri";
+
+pres.Save();
 ```
