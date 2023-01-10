@@ -17,7 +17,7 @@ paragraph.Text = "A new text for second paragraph";
 
 // get font name and size
 var paragraphPortion = autoShape.TextFrame.Paragraphs.First().Portions.First();
-Console.WriteLine($"Font name: {paragraphPortion.Font.Name}");
+Console.WriteLine($"Font name: {paragraphPortion.Font.LatinName}");
 Console.WriteLine($"Font size: {paragraphPortion.Font.Size}");
 
 // set bold font
@@ -310,7 +310,7 @@ var theme = pres.SlideMasters[0].Theme;
 // set green color for Accent 1        
 theme.ColorScheme.Accent1 = "00FF00";
 
-theme.FontScheme.Body = "Calibri";
+theme.FontScheme.BodyLatinFont = "Calibri";
 
 pres.Save();
 ```
