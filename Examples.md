@@ -118,6 +118,18 @@ pres.Save();
 
 ## Table
 
+### Create table
+```c#
+using var pres = SCPresentation.Open("some-pptx");
+var shapeCollection = pres.Slides[0].Shapes;
+
+var table = shapeCollection.AddTable(x: 50, y: 100, columnsCount: 3, rowsCount: 2);
+var cell = table[0, 0];
+cell.TextFrame.Text = "Hi, Table!";
+
+pres.Save();
+```
+
 ### Table properties
 
 ```c#
