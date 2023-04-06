@@ -273,6 +273,19 @@ var copyingSlide = source.Slides[0];
 target.Slides.Add(copyingSlide);
 ```
 
+## Line
+
+### Add Line
+
+```c#
+using var pres = SCPresentation.Open("some.pptx");
+var shapes = pres.Slides[0].Shapes;
+
+shapes.AddLine(startPointX: 100, startPointY: 50, endPointX: 100, endPointY: 50);
+
+pres.Save();
+```
+
 ## Audio
 
 ```c#
