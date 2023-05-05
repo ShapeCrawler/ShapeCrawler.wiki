@@ -229,6 +229,15 @@ var point = chart.SeriesCollection[0].Points[0];
 point.Value = 10;
 ```
 
+### Remove Series
+
+```c#
+using var pres = SCPresentation.Open("some-pres.pptx");
+var chart = pres.Slides[0].Shapes.GetByName<IChart>("Chart 1");
+
+chart.SeriesCollection.RemoveAt(0);
+```
+
 ## Color
 
 ### Set Shape Fill
