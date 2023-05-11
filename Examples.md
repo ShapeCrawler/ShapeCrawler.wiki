@@ -99,6 +99,22 @@ foreach (var textFrame in textFrames)
 pres.Save();
 ```
 
+### Highlight Text
+```c#
+using var pres = SCPresentation.Open("some.pptx");
+var textBox = pres.Slides[0].Shapes.GetByName<IAutoShape>("TextBox 1");
+var textPortion = textBox.TextFrame!.Paragraphs[0].Portions[0];
+
+// Set predefined color
+textPortion.TextHighlightColor = SCColor.Black;
+
+// Set color by its hexadecimal code
+var greenColor = SCColor.FromHex("00ff00");
+textPortion.TextHighlightColor = greenColor;
+
+pres.Save();
+```
+
 ## Picture
 
 ```c#
