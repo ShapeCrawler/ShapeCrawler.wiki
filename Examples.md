@@ -2,21 +2,21 @@
 
 ```c#
 // open presentation and get first slide
-using var pres = SCPresentation.Open("helloWorld.pptx");
+var pres = new Presentation("helloWorld.pptx");
 var slide = pres.Slides.First();
 
 // get text holder auto shape
-var autoShape = (IAutoShape)slide.Shapes.First(sp => sp is IAutoShape);
+var shape = slide.Shapes.First();
 
 // update text of shape
-autoShape.TextFrame.Text = "A new shape text";
+shape.TextFrame.Text = "A new shape text";
 
 // change text for a certain paragraph
-var paragraph = autoShape.TextFrame.Paragraphs[1];
+var paragraph = shape.TextFrame.Paragraphs[1];
 paragraph.Text = "A new text for second paragraph";
 
 // get font name and size
-var paragraphPortion = autoShape.TextFrame.Paragraphs.First().Portions.First();
+var paragraphPortion = shape.TextFrame.Paragraphs.First().Portions.First();
 Console.WriteLine($"Font name: {paragraphPortion.Font.LatinName}");
 Console.WriteLine($"Font size: {paragraphPortion.Font.Size}");
 
@@ -24,7 +24,7 @@ Console.WriteLine($"Font size: {paragraphPortion.Font.Size}");
 paragraphPortion.Font.IsBold = true;
 
 // get font ARGB color
-var fontColor = paragraphPortion.Font.ColorFormat.ColorHex;
+var fontColor = paragraphPortion.Font.Color.Hex;
 
 pres.Save();
 ```
@@ -32,8 +32,8 @@ pres.Save();
 ### Text Margins
 
 ```c#
-using var pres = SCPresentation.Open("some.pptx");
-var shape = pres.Slides[0].Shapes.GetByName<IAutoShape>("AutoShape 1");
+var pres = new Presentation("some.pptx");
+var shape = pres.Slides[0].Shapes.GetByName("AutoShape 1");
 var textFrame = shape.TextFrame!;
 
 var leftMargin = textFrame.LeftMargin;
@@ -43,11 +43,11 @@ var topMargin = textFrame.TopMargin;
 ### Autofit
 
 ```c#
-using var pres = SCPresentation.Open("some.pptx");
-var shape = pres.Slides[0].Shapes.GetByName<IAutoShape>("AutoShape 1");
+var pres = new Presentation("some.pptx");
+var shape = pres.Slides[0].Shapes.GetByName("AutoShape 1");
 var textFrame = shape.TextFrame!;
 
-textFrame.AutofitType = SCAutofitType.Resize;
+textFrame.AutofitType = AutofitType.Resize;
 
 pres.Save();
 ```
@@ -55,15 +55,15 @@ pres.Save();
 ### Alignment and Hyperlink
 
 ```c#
-using var pres = SCPresentation.Open(@"text.pptx");
-var autoShape = pres.Slides[0].Shapes.GetByName<IAutoShape>("TextBox 1");
+var pres = new Presentation("text.pptx");
+var autoShape = pres.Slides[0].Shapes.GetByName("TextBox 1");
 var paragraph = autoShape.TextFrame.Paragraphs[0];
 
 // get alignment
 var alignment = paragraph.Alignment;
 
 // update alignment
-paragraph.Alignment = SCTextAlignment.Center;
+paragraph.Alignment = TextAlignment.Center;
 
 // add/update Hyperlink
 paragraph.Portions[0].Hyperlink = "https://github.com/ShapeCrawler/ShapeCrawler";
@@ -72,11 +72,11 @@ paragraph.Portions[0].Hyperlink = "https://github.com/ShapeCrawler/ShapeCrawler"
 ### Add/Update Paragraph Bullet
 
 ```c#
-using var pres = SCPresentation.Open("text.pptx");
-var textBox = pres.Slides[0].Shapes.GetByName<IAutoShape>("TextBox 1");
+var pres = new Presentation("text.pptx");
+var textBox = pres.Slides[0].Shapes.GetByName("TextBox 1");
 var bullet = textBox.TextFrame!.Paragraphs[0].Bullet;
 
-bullet.Type = SCBulletType.Character;
+bullet.Type = BulletType.Character;
 bullet.Character = "*";
 bullet.Size = 100;
 bullet.FontName = "Arial";
@@ -88,8 +88,8 @@ pres.Save();
 Replace all text on the first slide:
 
 ```c#
-using var pres = SCPresentation.Open("some.pptx");
-var textFrames = pres.Slides[0].GetAllTextFrames();
+var pres = new Presentation("some.pptx");
+var textFrames = pres.Slides[0].TextFrames();
 
 foreach (var textFrame in textFrames)
 {
@@ -101,15 +101,15 @@ pres.Save();
 
 ### Highlight Text
 ```c#
-using var pres = SCPresentation.Open("some.pptx");
-var textBox = pres.Slides[0].Shapes.GetByName<IAutoShape>("TextBox 1");
+var pres = new Presentation("some.pptx");
+var textBox = pres.Slides[0].Shapes.GetByName("TextBox 1");
 var textPortion = textBox.TextFrame!.Paragraphs[0].Portions[0];
 
 // Set predefined color
-textPortion.TextHighlightColor = SCColor.Black;
+textPortion.TextHighlightColor = Color.Black;
 
 // Set color by its hexadecimal code
-var greenColor = SCColor.FromHex("00ff00");
+var greenColor = Color.FromHex("00ff00");
 textPortion.TextHighlightColor = greenColor;
 
 pres.Save();
@@ -118,13 +118,13 @@ pres.Save();
 ## Picture
 
 ```c#
-using var pres = SCPresentation.Open("picture.pptx");
+var pres = new Presentation("picture.pptx");
 
 // get picture shape
 var picture = pres.Slides[0].Shapes.GetByName<IPicture>("Picture 1");
 
 // change image
-picture.Image.SetImage("new-image.png");
+picture.Image.Update("new-image.png");
 
 // get MIME type of image, eg. "image/png"
 var mimeType = picture.Image.MIME;
@@ -136,11 +136,12 @@ pres.Save();
 
 ### Create table
 ```c#
-using var pres = SCPresentation.Open("some-pptx");
+var pres = new Presentation("some-pptx");
 var shapeCollection = pres.Slides[0].Shapes;
 
-var table = shapeCollection.AddTable(x: 50, y: 100, columnsCount: 3, rowsCount: 2);
-var cell = table[0, 0];
+shapeCollection.AddTable(x: 50, y: 100, columnsCount: 3, rowsCount: 2);
+var addedTable = (ITable)shapeCollection.Last();
+var cell = addedTable[0, 0];
 cell.TextFrame.Text = "Hi, Table!";
 
 pres.Save();
@@ -149,7 +150,7 @@ pres.Save();
 ### Table properties
 
 ```c#
-using var pres = SCPresentation.Open("helloWorld.pptx");
+var pres = new Presentation("helloWorld.pptx");
 var slide = pres.Slides.First();
 
 // get table
@@ -187,7 +188,7 @@ var cell = table[0, 1];
 ### Merge cells
 
 ```c#
-using var pres = SCPresentation.Open("helloWorld.pptx");
+var pres = new Presentation("helloWorld.pptx");
 var slide = pres.Slides.First();
 var table = (ITable)slide.Shapes.First(sp => sp is ITable);
 
@@ -201,7 +202,7 @@ pres.Save();
 ### Remove Row by Index
 
 ```c#
-using var pres = SCPresentation.Open("table.pptx");
+var pres = new Presentation("table.pptx");
 var slide = pres.Slides[0];
 var table = slide.Shapes.GetByName<ITable>("Table 1");
 
@@ -215,7 +216,7 @@ pres.Save();
 ### Chart Properties
 
 ```c#
-using var pres = SCPresentation.Open("helloWorld.pptx");
+var pres = new Presentation("helloWorld.pptx");
 var slide = pres.Slides.First();
 
 // get chart
@@ -227,7 +228,7 @@ if (chart.HasTitle)
     Console.WriteLine(chart.Title);
 }
 
-if (chart.Type == SCChartType.BarChart)
+if (chart.Type == ChartType.BarChart)
 {
     Console.WriteLine("Chart type is BarChart");
 }
@@ -239,9 +240,9 @@ chart.Categories[0].Name = "Price";
 ### Update Series value
 
 ```c#
-using var pres = SCPresentation.Open("test.pptx");
+var pres = new Presentation("test.pptx");
 var chart = pres.Slides[0].Shapes.GetByName<IChart>("Chart 1");
-var point = chart.SeriesCollection[0].Points[0];
+var point = chart.SeriesList[0].Points[0];
 point.Value = 10;
 ```
 
@@ -259,8 +260,8 @@ chart.SeriesCollection.RemoveAt(0);
 ### Set Shape Fill
 
 ```C#
-using var pres = SCPresentation.Open("some.pptx");
-var shape = pres.Slides[0].Shapes.GetByName<IAutoShape>("AutoShape 1");
+var pres = new Presentation("some.pptx");
+var shape = pres.Slides[0].Shapes.GetByName<IShape>("AutoShape 1");
 var shapeFill = shape.Fill;
 var greenHex = "00FF00";
 
@@ -271,7 +272,7 @@ shapeFill.SetColor(greenHex);
 
 ```c#
 // remove first slide
-using var pres = SCPresentation.Open("test.pptx");
+var pres = new Presentation("test.pptx");
 var removingSlide = pres.Slides.First();
 pres.Slides.Remove(removingSlide);
 
@@ -279,8 +280,8 @@ pres.Slides.Remove(removingSlide);
 pres.Slides[1].Number = 1;
 
 // copy slide to another presentation
-using var source = SCPresentation.Open("source.pptx");
-using var dest = SCPresentation.Open("dest.pptx");
+var source = new Presentation("source.pptx");
+var dest = new Presentation("dest.pptx");
 var copyingSlide = pres.Slides[1];
 dest.Slides.Add(copyingSlide);
 
@@ -291,8 +292,8 @@ pres.Save();
 ### Copy slide
 
 ```c#
-using var source = SCPresentation.Open("source.pptx");
-using var target = SCPresentation.Open("target.pptx");
+var source = new Presentation("source.pptx");
+var target = new Presentation("target.pptx");
 
 var copyingSlide = source.Slides[0];
 target.Slides.Add(copyingSlide);
@@ -303,7 +304,7 @@ target.Slides.Add(copyingSlide);
 ### Add Line
 
 ```c#
-using var pres = SCPresentation.Open("some.pptx");
+var pres = new Presentation("some.pptx");
 var shapes = pres.Slides[0].Shapes;
 
 shapes.AddLine(startPointX: 100, startPointY: 50, endPointX: 100, endPointY: 50);
@@ -315,31 +316,37 @@ pres.Save();
 
 ```c#
 // add audio shape
-using var pres = SCPresentation.Open("audio.pptx");
+var pres = new Presentation("audio.pptx");
 var shapes = pres.Slides[0].Shapes;
 using var audioStream = File.OpenRead("audio.mp3");
-var addedAudio = shapes.AddNewAudio(xPixel: 300, yPixels: 100, audioStream);
+shapes.AddAudio(x: 300, y: 100, audioStream);
+var addedAudio = (IMediaShape)shapes.Last();
+
 pres.Save();
 
 // get byte content
-var audioBytes = addedAudio.BinaryData;
+var audioBytes = addedAudio.AsByteArray();
+
+// get MIME type, eg. 'audio/mpeg'
+var mime = addedAudio.MIME;
+
 ```
 
 ## Slide
 
 ```c#
-using var pres = SCPresentation.Open("slide.pptx");
+var pres = new Presentation("slide.pptx");
 var slide = pres.Slides[0];
 
 // get bytes of background
-var bytes = slide.Background.BinaryData;
+var bytes = slide.Background.AsByteArray();
 ```
 
 ## Slide Master
 
 ```c#
 // open presentation in the read mode
-using var pres = SCPresentation.Open("helloWorld.pptx");
+var pres = new Presentation("helloWorld.pptx");
 
 // get number of Slide Masters in the presentation
 var slideMastersCount = pres.SlideMasters.Count;
@@ -354,7 +361,7 @@ var masterShapesCount = slideMaster.Shapes.Count;
 ### Update theme
 
 ```c#
-using var pres = SCPresentation.Open("some.pptx");
+var pres = new Presentation("some.pptx");
 var theme = pres.SlideMasters[0].Theme;
 
 // set green color for Accent 1        
