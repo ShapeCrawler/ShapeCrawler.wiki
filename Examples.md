@@ -382,5 +382,5 @@ pres.Save();
 var pres = new Presentation();
 var shapes = pres.Slides[0].Shapes;
 
-shapes.AddRectangle(50, 60, 100, 70);
+shapes.AddRectangle(x:50, y:60, width:100, heght:70);
 ```
