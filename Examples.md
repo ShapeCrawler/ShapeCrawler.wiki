@@ -374,3 +374,13 @@ theme.FontScheme.BodyLatinFont = "Calibri";
 
 pres.Save();
 ```
+
+## Shapes
+### Add shape
+
+```C#
+var pres = new Presentation();
+var shapes = pres.Slides[0].Shapes;
+
+shapes.AddRectangle(50, 60, 100, 70);
+```
