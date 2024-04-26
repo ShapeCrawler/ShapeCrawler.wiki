@@ -26,6 +26,9 @@ paragraphPortion.Font.IsBold = true;
 // get font ARGB color
 var fontColor = paragraphPortion.Font.Color.Hex;
 
+// update font color
+paragraphPortion.Font.Color.Update("FF0000");
+
 pres.Save();
 ```
 
