@@ -9,14 +9,14 @@ var slide = pres.Slides.First();
 var shape = slide.Shapes.First();
 
 // update text of shape
-shape.TextFrame.Text = "A new shape text";
+shape.TextBox.Text = "A new shape text";
 
 // change text for a certain paragraph
-var paragraph = shape.TextFrame.Paragraphs[1];
+var paragraph = shape.TextBox.Paragraphs[1];
 paragraph.Text = "A new text for second paragraph";
 
 // get font name and size
-var paragraphPortion = shape.TextFrame.Paragraphs.First().Portions.First();
+var paragraphPortion = shape.TextBox.Paragraphs.First().Portions.First();
 Console.WriteLine($"Font name: {paragraphPortion.Font.LatinName}");
 Console.WriteLine($"Font size: {paragraphPortion.Font.Size}");
 
@@ -37,7 +37,7 @@ pres.Save();
 ```c#
 var pres = new Presentation("some.pptx");
 var shape = pres.Slides[0].Shapes.GetByName("AutoShape 1");
-var textFrame = shape.TextFrame!;
+var textFrame = shape.TextBox!;
 
 var leftMargin = textFrame.LeftMargin;
 var topMargin = textFrame.TopMargin;
@@ -48,7 +48,7 @@ var topMargin = textFrame.TopMargin;
 ```c#
 var pres = new Presentation("some.pptx");
 var shape = pres.Slides[0].Shapes.GetByName("AutoShape 1");
-var textFrame = shape.TextFrame!;
+var textFrame = shape.TextBox!;
 
 textFrame.AutofitType = AutofitType.Resize;
 
@@ -60,7 +60,7 @@ pres.Save();
 ```c#
 var pres = new Presentation("text.pptx");
 var autoShape = pres.Slides[0].Shapes.GetByName("TextBox 1");
-var paragraph = autoShape.TextFrame.Paragraphs[0];
+var paragraph = autoShape.TextBox.Paragraphs[0];
 
 // get alignment
 var alignment = paragraph.Alignment;
@@ -77,7 +77,7 @@ paragraph.Portions[0].Hyperlink = "https://github.com/ShapeCrawler/ShapeCrawler"
 ```c#
 var pres = new Presentation("text.pptx");
 var textBox = pres.Slides[0].Shapes.GetByName("TextBox 1");
-var bullet = textBox.TextFrame!.Paragraphs[0].Bullet;
+var bullet = textBox.TextBox!.Paragraphs[0].Bullet;
 
 bullet.Type = BulletType.Character;
 bullet.Character = "*";
@@ -92,7 +92,7 @@ Replace all text on the first slide:
 
 ```c#
 var pres = new Presentation("some.pptx");
-var textFrames = pres.Slides[0].TextFrames();
+var textFrames = pres.Slides[0].TextBoxs();
 
 foreach (var textFrame in textFrames)
 {
@@ -106,7 +106,7 @@ pres.Save();
 ```c#
 var pres = new Presentation("some.pptx");
 var textBox = pres.Slides[0].Shapes.GetByName("TextBox 1");
-var textPortion = textBox.TextFrame!.Paragraphs[0].Portions[0];
+var textPortion = textBox.TextBox!.Paragraphs[0].Portions[0];
 
 // Set predefined color
 textPortion.TextHighlightColor = Color.Black;
@@ -145,7 +145,7 @@ var shapeCollection = pres.Slides[0].Shapes;
 shapeCollection.AddTable(x: 50, y: 100, columnsCount: 3, rowsCount: 2);
 var addedTable = (ITable)shapeCollection.Last();
 var cell = addedTable[0, 0];
-cell.TextFrame.Text = "Hi, Table!";
+cell.TextBox.Text = "Hi, Table!";
 
 pres.Save();
 ```
