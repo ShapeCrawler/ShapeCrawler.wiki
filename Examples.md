@@ -1,4 +1,4 @@
-## Text
+# Text
 
 ```c#
 // open presentation and get first slide
@@ -32,7 +32,7 @@ paragraphPortion.Font.Color.Update("FF0000");
 pres.Save();
 ```
 
-### Text Margins
+## Text Margins
 
 ```c#
 var pres = new Presentation("some.pptx");
@@ -43,7 +43,7 @@ var leftMargin = textFrame.LeftMargin;
 var topMargin = textFrame.TopMargin;
 ```
 
-### Autofit
+## Autofit
 
 ```c#
 var pres = new Presentation("some.pptx");
@@ -55,7 +55,7 @@ textFrame.AutofitType = AutofitType.Resize;
 pres.Save();
 ```
 
-### Alignment and Hyperlink
+## Alignment and Hyperlink
 
 ```c#
 var pres = new Presentation("text.pptx");
@@ -72,7 +72,7 @@ paragraph.Alignment = TextAlignment.Center;
 paragraph.Portions[0].Hyperlink = "https://github.com/ShapeCrawler/ShapeCrawler";
 ```
 
-### Add/Update Paragraph Bullet
+## Add/Update Paragraph Bullet
 
 ```c#
 var pres = new Presentation("text.pptx");
@@ -86,7 +86,7 @@ bullet.FontName = "Arial";
 
 pres.Save();
 ```
-### Replace text
+## Replace text
 
 Replace all text on the first slide:
 
@@ -102,7 +102,7 @@ foreach (var textFrame in textFrames)
 pres.Save();
 ```
 
-### Highlight Text
+## Highlight Text
 ```c#
 var pres = new Presentation("some.pptx");
 var textBox = pres.Slides[0].Shapes.GetByName("TextBox 1");
@@ -118,7 +118,7 @@ textPortion.TextHighlightColor = greenColor;
 pres.Save();
 ```
 
-## Picture
+# Picture
 
 ```c#
 var pres = new Presentation("picture.pptx");
@@ -135,9 +135,9 @@ var mimeType = picture.Image.MIME;
 pres.Save();
 ```
 
-## Table
+# Table
 
-### Create table
+## Create table
 ```c#
 var pres = new Presentation("some-pptx");
 var shapeCollection = pres.Slides[0].Shapes;
@@ -150,7 +150,7 @@ cell.TextBox.Text = "Hi, Table!";
 pres.Save();
 ```
 
-### Table properties
+## Table properties
 
 ```c#
 var pres = new Presentation("helloWorld.pptx");
@@ -188,7 +188,7 @@ var rowHeight = table.Rows[0].Height;
 var cell = table[0, 1];
 ```
 
-### Merge cells
+## Merge cells
 
 ```c#
 var pres = new Presentation("helloWorld.pptx");
@@ -202,7 +202,7 @@ table.MergeCells(table[0,0], table[0, 1]);
 pres.Save();
 ```
 
-### Remove Row by Index
+## Remove Row by Index
 
 ```c#
 var pres = new Presentation("table.pptx");
@@ -214,9 +214,9 @@ table.Rows.RemoveAt(0);
 pres.Save();
 ```
 
-## Chart
+# Chart
 
-### Chart Properties
+## Chart Properties
 
 ```c#
 var pres = new Presentation("helloWorld.pptx");
@@ -240,7 +240,7 @@ if (chart.Type == ChartType.BarChart)
 chart.Categories[0].Name = "Price";
 ```
 
-### Update Series value
+## Update Series value
 
 ```c#
 var pres = new Presentation("test.pptx");
@@ -249,7 +249,7 @@ var point = chart.SeriesList[0].Points[0];
 point.Value = 10;
 ```
 
-### Remove Series
+## Remove Series
 
 ```c#
 using var pres = SCPresentation.Open("some-pres.pptx");
@@ -258,9 +258,9 @@ var chart = pres.Slides[0].Shapes.GetByName<IChart>("Chart 1");
 chart.SeriesCollection.RemoveAt(0);
 ```
 
-## Color
+# Color
 
-### Set Shape Fill
+## Set Shape Fill
 
 ```C#
 var pres = new Presentation("some.pptx");
@@ -271,7 +271,7 @@ var greenHex = "00FF00";
 shapeFill.SetColor(greenHex);
 ```
 
-## Slide collection
+# Slide collection
 
 ```c#
 // remove first slide
@@ -292,7 +292,7 @@ dest.Slides.Add(copyingSlide);
 pres.Save();
 ```
 
-### Copy slide
+## Copy slide
 
 ```c#
 var source = new Presentation("source.pptx");
@@ -302,9 +302,9 @@ var copyingSlide = source.Slides[0];
 target.Slides.Add(copyingSlide);
 ```
 
-## Line
+# Line
 
-### Add Line
+## Add Line
 
 ```c#
 var pres = new Presentation("some.pptx");
@@ -315,7 +315,7 @@ shapes.AddLine(startPointX: 100, startPointY: 50, endPointX: 100, endPointY: 50)
 pres.Save();
 ```
 
-## Audio
+# Audio
 
 ```c#
 // add audio shape
@@ -335,7 +335,7 @@ var mime = addedAudio.MIME;
 
 ```
 
-## Slide
+# Slide
 
 ```c#
 var pres = new Presentation("slide.pptx");
@@ -345,7 +345,7 @@ var slide = pres.Slides[0];
 var bytes = slide.Background.AsByteArray();
 ```
 
-## Slide Master
+# Slide Master
 
 ```c#
 // open presentation in the read mode
@@ -361,7 +361,7 @@ var slideMaster = pres.SlideMasters[0];
 var masterShapesCount = slideMaster.Shapes.Count;
 ```
 
-### Update theme
+## Update theme
 
 ```c#
 var pres = new Presentation("some.pptx");
@@ -375,8 +375,8 @@ theme.FontScheme.BodyLatinFont = "Calibri";
 pres.Save();
 ```
 
-## Shapes
-### Add shape
+# Shapes
+## Add shape
 
 ```C#
 var pres = new Presentation();
