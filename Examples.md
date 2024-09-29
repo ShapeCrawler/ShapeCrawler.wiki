@@ -37,10 +37,10 @@ pres.Save();
 ```c#
 var pres = new Presentation("some.pptx");
 var shape = pres.Slides[0].Shapes.GetByName("AutoShape 1");
-var textFrame = shape.TextBox!;
+var textBox = shape.TextBox!;
 
-var leftMargin = textFrame.LeftMargin;
-var topMargin = textFrame.TopMargin;
+var leftMargin = textBox.LeftMargin;
+var topMargin = textBox.TopMargin;
 ```
 
 ## Autofit
@@ -63,10 +63,10 @@ var autoShape = pres.Slides[0].Shapes.GetByName("TextBox 1");
 var paragraph = autoShape.TextBox.Paragraphs[0];
 
 // get alignment
-var alignment = paragraph.Alignment;
+var alignment = paragraph.HorizontalAlignment;
 
 // update alignment
-paragraph.Alignment = TextAlignment.Center;
+paragraph.HorizontalAlignment = TextHorizontalAlignment.Center;
 
 // add/update Hyperlink
 paragraph.Portions[0].Hyperlink = "https://github.com/ShapeCrawler/ShapeCrawler";
@@ -130,7 +130,7 @@ var picture = pres.Slides[0].Shapes.GetByName<IPicture>("Picture 1");
 picture.Image.Update("new-image.png");
 
 // get MIME type of image, eg. "image/png"
-var mimeType = picture.Image.MIME;
+var mimeType = picture.Image.Mi;
 
 pres.Save();
 ```
