@@ -69,7 +69,7 @@ var alignment = paragraph.HorizontalAlignment;
 paragraph.HorizontalAlignment = TextHorizontalAlignment.Center;
 
 // add/update Hyperlink
-paragraph.Portions[0].Hyperlink = "https://github.com/ShapeCrawler/ShapeCrawler";
+paragraph.Portions[0].Link!.AddFile("https://github.com/ShapeCrawler/ShapeCrawler");
 ```
 
 ## Add/Update Paragraph Bullet
@@ -130,7 +130,7 @@ var picture = pres.Slides[0].Shapes.GetByName<IPicture>("Picture 1");
 picture.Image.Update("new-image.png");
 
 // get MIME type of image, eg. "image/png"
-var mimeType = picture.Image.Mi;
+var mimeType = picture.Image.Mime;
 
 pres.Save();
 ```
