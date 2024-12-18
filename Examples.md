@@ -342,7 +342,7 @@ var pres = new Presentation("slide.pptx");
 var slide = pres.Slides[0];
 
 // get bytes of background
-var bytes = slide.Background.AsByteArray();
+var bytes = slide.Fill.Picture!.AsByteArray();
 ```
 
 # Slide Master
