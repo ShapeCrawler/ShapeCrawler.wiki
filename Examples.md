@@ -118,23 +118,6 @@ textPortion.TextHighlightColor = greenColor;
 pres.Save();
 ```
 
-# Picture
-
-```c#
-var pres = new Presentation("picture.pptx");
-
-// get picture shape
-var picture = pres.Slides[0].Shapes.GetByName<IPicture>("Picture 1");
-
-// change image
-picture.Image.Update("new-image.png");
-
-// get MIME type of image, eg. "image/png"
-var mimeType = picture.Image.Mime;
-
-pres.Save();
-```
-
 # Table
 
 ## Create table
