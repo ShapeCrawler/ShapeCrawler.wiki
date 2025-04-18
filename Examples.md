@@ -1,37 +1,5 @@
 # Text
 
-```c#
-// open presentation and get first slide
-using var pres = new Presentation("helloWorld.pptx");
-var slide = pres.Slides.First();
-
-// get text holder auto shape
-var shape = slide.Shapes.First();
-
-// update text of shape
-shape.TextBox.Text = "A new shape text";
-
-// change text for a certain paragraph
-var paragraph = shape.TextBox.Paragraphs[1];
-paragraph.Text = "A new text for second paragraph";
-
-// get font name and size
-var paragraphPortion = shape.TextBox.Paragraphs.First().Portions.First();
-Console.WriteLine($"Font name: {paragraphPortion.Font.LatinName}");
-Console.WriteLine($"Font size: {paragraphPortion.Font.Size}");
-
-// set bold font
-paragraphPortion.Font.IsBold = true;
-
-// get font ARGB color
-var fontColor = paragraphPortion.Font.Color.Hex;
-
-// update font color
-paragraphPortion.Font.Color.Update("FF0000");
-
-pres.Save();
-```
-
 ## Text Margins
 
 ```c#
@@ -119,19 +87,6 @@ pres.Save();
 ```
 
 # Table
-
-## Create table
-```c#
-using var pres = new Presentation("some-pptx");
-var shapeCollection = pres.Slides[0].Shapes;
-
-shapeCollection.AddTable(x: 50, y: 100, columnsCount: 3, rowsCount: 2);
-var addedTable = (ITable)shapeCollection.Last();
-var cell = addedTable[0, 0];
-cell.TextBox.Text = "Hi, Table!";
-
-pres.Save();
-```
 
 ## Table properties
 
@@ -223,15 +178,6 @@ if (chart.Type == ChartType.BarChart)
 chart.Categories[0].Name = "Price";
 ```
 
-## Update Series value
-
-```c#
-using var pres = new Presentation("test.pptx");
-var chart = pres.Slides[0].Shapes.GetByName<IChart>("Chart 1");
-var point = chart.SeriesList[0].Points[0];
-point.Value = 10;
-```
-
 # Color
 
 ## Set Shape Fill
@@ -245,28 +191,7 @@ var greenHex = "00FF00";
 shapeFill.SetColor(greenHex);
 ```
 
-# Slide collection
-
-```c#
-// remove first slide
-using var pres = new Presentation("test.pptx");
-var removingSlide = pres.Slides.First();
-pres.Slides.Remove(removingSlide);
-
-// move second slide to the first position
-pres.Slides[1].Number = 1;
-
-// copy slide to another presentation
-using var source = new Presentation("source.pptx");
-using var dest = new Presentation("dest.pptx");
-var copyingSlide = pres.Slides[1];
-dest.Slides.Add(copyingSlide);
-
-// save presentation changes
-pres.Save();
-```
-
-## Copy slide
+# Copy slide
 
 ```c#
 using var source = new Presentation("source.pptx");
