@@ -111,19 +111,6 @@ if (chart.Type == ChartType.BarChart)
 chart.Categories[0].Name = "Price";
 ```
 
-# Color
-
-## Set Shape Fill
-
-```C#
-using var pres = new Presentation("some.pptx");
-var shape = pres.Slides[0].Shapes.GetByName<IShape>("AutoShape 1");
-var shapeFill = shape.Fill;
-var greenHex = "00FF00";
-
-shapeFill.SetColor(greenHex);
-```
-
 # Copy slide
 
 ```c#
