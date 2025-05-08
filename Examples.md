@@ -31,36 +31,6 @@ var slide = pres.Slides[0];
 var bytes = slide.Fill.Picture!.AsByteArray();
 ```
 
-# Slide Master
-
-```c#
-// open presentation in the read mode
-using var pres = new Presentation("helloWorld.pptx");
-
-// get number of Slide Masters in the presentation
-var slideMastersCount = pres.SlideMasters.Count;
-
-// get first Slide Master
-var slideMaster = pres.SlideMasters[0];
-
-// get number of shapes on the Slide Master
-var masterShapesCount = slideMaster.Shapes.Count;
-```
-
-## Update theme
-
-```c#
-using var pres = new Presentation("some.pptx");
-var theme = pres.SlideMasters[0].Theme;
-
-// set green color for Accent 1        
-theme.ColorScheme.Accent1 = "00FF00";
-
-theme.FontScheme.BodyLatinFont = "Calibri";
-
-pres.Save();
-```
-
 # Shapes
 ## Add shape
 
