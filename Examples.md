@@ -47,26 +47,6 @@ shapes.AddLine(startPointX: 100, startPointY: 50, endPointX: 100, endPointY: 50)
 pres.Save();
 ```
 
-# Audio
-
-```c#
-// add audio shape
-using var pres = new Presentation("audio.pptx");
-var shapes = pres.Slides[0].Shapes;
-using var audioStream = File.OpenRead("audio.mp3");
-shapes.AddAudio(x: 300, y: 100, audioStream);
-var addedAudio = (IMediaShape)shapes.Last();
-
-pres.Save();
-
-// get byte content
-var audioBytes = addedAudio.AsByteArray();
-
-// get MIME type, eg. 'audio/mpeg'
-var mime = addedAudio.MIME;
-
-```
-
 # Slide
 
 ```c#
