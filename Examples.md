@@ -1,29 +1,3 @@
-# Chart
-
-## Chart Properties
-
-```c#
-using var pres = new Presentation("helloWorld.pptx");
-var slide = pres.Slides.First();
-
-// get chart
-var chart = (IChart)slide.Shapes.First(sp => sp is IChart);
-
-// print chart title
-if (chart.HasTitle)
-{
-    Console.WriteLine(chart.Title);
-}
-
-if (chart.Type == ChartType.BarChart)
-{
-    Console.WriteLine("Chart type is BarChart");
-}
-
-// update category
-chart.Categories[0].Name = "Price";
-```
-
 # Copy slide
 
 ```c#
