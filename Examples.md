@@ -1,13 +1,3 @@
-# Copy slide
-
-```c#
-using var source = new Presentation("source.pptx");
-using var target = new Presentation("target.pptx");
-
-var copyingSlide = source.Slides[0];
-target.Slides.Add(copyingSlide);
-```
-
 # Line
 
 ## Add Line
